@@ -964,6 +964,16 @@ p { margin: 0; }
 .footer-more .footer-about { margin-top: 0.6rem; }
 .footer-copy { color: #9a9aa3; font-size: 0.85rem; margin-top: 0.8rem; }
 
+/* 25. Graph back, small fit on mobile below quick links (2026-12-27).
+   Desktop/laptop graph was never removed - it stays on the right. */
+@media (max-width: 47.99em) {
+  .hero-visual {
+    display: block; margin-top: 1rem; padding: 0.5rem 0.4rem 0.2rem;
+    border-radius: 18px;
+  }
+  .hero-visual .signal-svg { width: 100%; height: auto; display: block; }
+}
+
 </style>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
