@@ -1230,6 +1230,15 @@ p { margin: 0; }
   .hero-visual{margin-top:0.85rem}
 }
 </style>
+<style>
+/* Header nav middle mein 2026-12-27: logo left, links centre, button right */
+@media (min-width:62em){
+  .header-inner{display:grid;grid-template-columns:1fr auto 1fr}
+  .primary-nav{display:contents}
+  .nav-list{justify-self:center}
+  .nav-cta{justify-self:end;margin:0}
+}
+</style>
 </head>
 
 <body><div id="preview-note" style="background:#d72c2e;color:#fff;text-align:center;padding:10px 14px;font:700 14px/1.4 system-ui,sans-serif">DEMO - ye abhi live nahi hai. Naya mobile look hai. Dekh kar batao kaisa hai.</div>
