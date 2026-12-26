@@ -937,4 +937,27 @@ p { margin: 0; }
         </div>
       </div>
     </section>
-</main></body></html>
+</main>
+<section class="section"><div class="container" style="max-width:640px">
+<h2 id="ready-title" style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:0.6rem">Your message is ready</h2>
+<p id="ready-service" style="color:var(--muted);margin-bottom:0.8rem"></p>
+<textarea id="ready-msg" rows="7" style="width:100%;padding:0.9rem;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:1rem;line-height:1.55"></textarea>
+<div style="display:grid;gap:0.7rem;margin-top:0.9rem">
+<a id="ready-send" class="btn btn--primary" href="mailto:info@sayyan.in">Send this message</a>
+<a class="btn btn--ghost" href="https://www.instagram.com/sayyan.in/" target="_blank" rel="noopener">Message on Instagram</a>
+</div></div></section>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var svc = p.get("service") || "";
+  var msg = svc
+    ? "Hello Sayyan, I am interested in your " + svc + " service. Please share the details, price and next steps. My business is: . My city is: . Thank you."
+    : "Hello Sayyan, I have a project in mind. Please share the details, price and next steps. My business is: . My city is: . Thank you.";
+  document.getElementById("ready-service").textContent = svc ? ("Selected service: " + svc) : "Tell me about your project.";
+  var box = document.getElementById("ready-msg"); box.value = msg;
+  var send = document.getElementById("ready-send");
+  function upd(){ send.href = "mailto:info@sayyan.in?subject=" + encodeURIComponent(svc ? (svc + " enquiry") : "Project enquiry") + "&body=" + encodeURIComponent(box.value); }
+  box.addEventListener("input", upd); upd();
+})();
+</script>
+</body></html>

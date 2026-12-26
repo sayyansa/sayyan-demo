@@ -918,6 +918,36 @@ p { margin: 0; }
 .svc-detail p { font-size: 0.92rem; line-height: 1.6; color: #4a4a52; }
 .svc-discuss { font-size: 0.9rem; }
 .svc-item { padding: 1rem 0.95rem; }
+
+/* 24. Compact thin footer, full detail on tap (2026-12-27) */
+.site-footer--compact { padding-block: 1.1rem 1.3rem; }
+.footer-mini { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1rem; }
+.footer-mini .brand-word { font-size: 1rem; }
+.footer-mini-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.footer-mini-links a { color: #d8d8de; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding-block: 0.35rem; }
+.footer-more { margin-top: 0.7rem; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 0.7rem; }
+.footer-more summary { cursor: pointer; color: #fff; font-weight: 700; font-size: 0.92rem; padding-block: 0.35rem; list-style: none; }
+.footer-more summary::-webkit-details-marker { display: none; }
+.footer-more summary::after { content: " +"; color: var(--red, #d72c2e); }
+.footer-more[open ] summary::after { content: " \2212"; }
+.footer-more .footer-about { margin-top: 0.6rem; }
+.footer-copy { color: #9a9aa3; font-size: 0.85rem; margin-top: 0.8rem; }
+
+/* 25. Graph back, small fit on mobile below quick links (2026-12-27).
+   Desktop/laptop graph was never removed - it stays on the right. */
+@media (max-width: 47.99em) {
+  .hero-visual {
+    display: block; margin-top: 1rem; padding: 0.5rem 0.4rem 0.2rem;
+    border-radius: 18px;
+  }
+  .hero-visual .signal-svg { width: 100%; height: auto; display: block; }
+}
+
+/* 26. Menu: no open service sub-list (2026-12-27).
+   Services tap opens services page directly. */
+@media (max-width: 63.99em) {
+  .primary-nav .nav-sub { display: none !important; }
+}
 </style></head>
 <body>
 <div style="background:#d72c2e;color:#fff;text-align:center;padding:10px 14px;font:700 14px/1.4 system-ui,sans-serif">DEMO - ye abhi live nahi hai. Naya mobile look hai.</div>
@@ -936,56 +966,56 @@ p { margin: 0; }
             <summary class="svc-row"><span class="svc-name">Digital Marketing</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Online campaigns that bring enquiries and sales, with clear reporting on what your money is doing.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=Digital%20Marketing">Discuss this service</a>
             </div>
           </details></li>
           <li><details class="svc-item" name="svc">
             <summary class="svc-row"><span class="svc-name">Social Media Marketing</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Regular posting and account management so your Instagram and Facebook stay active and consistent.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=Social%20Media%20Marketing">Discuss this service</a>
             </div>
           </details></li>
           <li><details class="svc-item" name="svc">
             <summary class="svc-row"><span class="svc-name">Website Development</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Fast, mobile-friendly websites that make it easy for visitors to contact you or buy.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=Website%20Development">Discuss this service</a>
             </div>
           </details></li>
           <li><details class="svc-item" name="svc">
             <summary class="svc-row"><span class="svc-name">Search Engine Optimization</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Fixes and content so Google understands your site and customers can find you.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=Search%20Engine%20Optimization">Discuss this service</a>
             </div>
           </details></li>
           <li><details class="svc-item" name="svc">
             <summary class="svc-row"><span class="svc-name">E-commerce Website Management</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Product listings, catalogue updates and daily store work handled for you.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=E-commerce%20Website%20Management">Discuss this service</a>
             </div>
           </details></li>
           <li><details class="svc-item" name="svc">
             <summary class="svc-row"><span class="svc-name">Content Creation</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Clear website copy, articles and social posts in simple professional English.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=Content%20Creation">Discuss this service</a>
             </div>
           </details></li>
           <li><details class="svc-item" name="svc">
             <summary class="svc-row"><span class="svc-name">Customer Support</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Polite, prompt replies to your customers so no message goes unanswered.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=Customer%20Support">Discuss this service</a>
             </div>
           </details></li>
           <li><details class="svc-item" name="svc">
             <summary class="svc-row"><span class="svc-name">AI Tools &amp; Productivity Solutions</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
             <div class="svc-detail">
               <p>Practical AI tools set up for routine work, with guidance to use them safely.</p>
-              <a class="svc-discuss" href="index.html#cta-title">Discuss this service</a>
+              <a class="svc-discuss" href="contact.html?service=AI%20Tools%20%26%20Productivity%20Solutions">Discuss this service</a>
             </div>
           </details></li>
         </ul>
