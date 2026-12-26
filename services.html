@@ -889,6 +889,21 @@ p { margin: 0; }
 .svc-detail p { font-size: 0.98rem; line-height: 1.55; color: var(--muted); max-width: 34ch; }
 .svc-discuss { font-weight: 700; color: var(--red, #d72c2e); text-decoration: none; padding-block: 0.35rem; }
 
+/* 21. Services in 2 columns, right-left, fit on mobile (2026-12-27) */
+.svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.svc-list > li { border: 0; }
+.svc-item {
+  border: 1px solid var(--line); border-radius: 16px; background: var(--white);
+  padding: 0.95rem 0.9rem; height: 100%;
+}
+.svc-item summary.svc-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.5rem;
+  padding: 0; align-items: start; min-height: 52px;
+}
+.svc-item .svc-name { font-size: 1.02rem; line-height: 1.3; }
+.svc-detail { padding: 0.6rem 0 0; }
+.svc-detail p { font-size: 0.9rem; line-height: 1.5; }
+
 </style>
 </head>
 <body>
