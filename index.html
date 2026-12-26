@@ -974,6 +974,12 @@ p { margin: 0; }
   .hero-visual .signal-svg { width: 100%; height: auto; display: block; }
 }
 
+/* 26. Menu: no open service sub-list (2026-12-27).
+   Services tap opens services page directly. */
+@media (max-width: 63.99em) {
+  .primary-nav .nav-sub { display: none !important; }
+}
+
 </style>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
