@@ -893,6 +893,22 @@ p { margin: 0; }
   .hero-visual { display: none; }
 }
 
+/* 19. Service accordion: tap headline, full detail opens (2026-12-27) */
+.svc-item summary { list-style: none; cursor: pointer; }
+.svc-item summary::-webkit-details-marker { display: none; }
+.svc-toggle {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+  color: var(--red, #d72c2e); line-height: 1; transition: transform 0.2s ease;
+}
+.svc-item[open ] .svc-toggle { transform: rotate(45deg); }
+.svc-item[open ] .svc-name { color: var(--red, #d72c2e); }
+.svc-detail { padding: 0.4rem 0.1rem 1.4rem; display: grid; gap: 0.8rem; }
+.svc-detail p { margin: 0; line-height: 1.65; }
+.svc-detail-label { font-weight: 700; }
+.svc-detail ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; line-height: 1.55; }
+.svc-cta { justify-self: start; min-height: 48px; }
+@media (max-width: 47.99em) { .svc-cta { justify-self: stretch; } }
+
 </style>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -1216,17 +1232,81 @@ p { margin: 0; }
       <div class="container">
         <div class="section-head">
           <h2 id="services-title">Services</h2>
-          <p>Choose one or combine several. Each page explains what is included.</p>
+          <p>Tap any service to see full details.</p>
         </div>
         <ul class="svc-list">
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">Digital Marketing</span><span class="svc-desc">Planning and running online campaigns for your business.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">Social Media Marketing</span><span class="svc-desc">Regular posting and account management on Instagram, Facebook and other platforms.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">Website Development</span><span class="svc-desc">Fast, mobile-friendly websites built with clean code.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">Search Engine Optimization</span><span class="svc-desc">Technical fixes and content that help your site show up in search results.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">E-commerce Website Management</span><span class="svc-desc">Product listings, catalogue updates and day-to-day store upkeep.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">Content Creation</span><span class="svc-desc">Website copy, articles and social posts in clear English.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">Customer Support</span><span class="svc-desc">Replying to your customers' messages and queries.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="svc-row" href="#services-title"><span class="svc-name">AI Tools &amp; Productivity Solutions</span><span class="svc-desc">Custom AI tools and workflows for routine business work.</span><svg class="svc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">Digital Marketing</span><span class="svc-desc">Planning and running online campaigns for your business.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I plan and run online marketing for businesses that want more customers from the internet, and I report on what your money is doing.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>You want more enquiries or sales from online channels.</li><li>You already advertise and want it managed better.</li><li>You want your website, search and social media to work together.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">Social Media Marketing</span><span class="svc-desc">Regular posting and account management on Instagram, Facebook and other platforms.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I manage your business accounts so they stay active, look consistent and reach the people you want to reach.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>Your accounts are inactive or inconsistent.</li><li>You want a clear look and tone across platforms.</li><li>You&#x27;d like someone else to handle posting and replies.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">Website Development</span><span class="svc-desc">Fast, mobile-friendly websites built with clean code.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I design and build websites that load quickly, work well on phones and make it easy for visitors to contact you or buy.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>You need a new website for your business or service.</li><li>Your current site is slow, outdated or hard to use on a phone.</li><li>You want a site that is easy to maintain.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">Search Engine Optimization</span><span class="svc-desc">Technical fixes and content that help your site show up in search results.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I improve how your website is built and written so that search engines understand it and customers can find it.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>Your site exists but doesn&#x27;t appear in search results.</li><li>You&#x27;re launching a new site and want it ready for search.</li><li>You want a clear list of what to fix first.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">E-commerce Website Management</span><span class="svc-desc">Product listings, catalogue updates and day-to-day store upkeep.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I look after the day-to-day work of your online store so you can concentrate on products and customers.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>You have an online store but little time to maintain it.</li><li>Your product pages need cleaner, more consistent content.</li><li>You want one reliable person handling regular store updates.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">Content Creation</span><span class="svc-desc">Website copy, articles and social posts in clear English.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I write and design content that explains your business clearly and keeps the same tone across your website and social accounts.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>Your website or profiles need clearer wording.</li><li>You want regular content but don&#x27;t have time to write it.</li><li>You need content in professional English for an international audience.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">Customer Support</span><span class="svc-desc">Replying to your customers' messages and queries.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I answer your customers&#x27; messages and questions politely and promptly, so your business stays responsive without taking over your day.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>Customer messages are piling up or going unanswered.</li><li>You want consistent, polite replies in professional English.</li><li>You want to stop spending your own time on routine queries.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
+          <li><details class="svc-item">
+            <summary class="svc-row"><span class="svc-name">AI Tools &amp; Productivity Solutions</span><span class="svc-desc">Custom AI tools and workflows for routine business work.</span><span class="svc-toggle" aria-hidden="true">+</span></summary>
+            <div class="svc-detail">
+              <p>I set up AI tools and workflows for the routine parts of your work, and show you how to use them safely.</p>
+              <p class="svc-detail-label">This is for you if:</p>
+              <ul><li>You want to save time on writing, research or admin.</li><li>You&#x27;re curious about AI but don&#x27;t know where to start.</li><li>You want something practical set up, not an experiment.</li></ul>
+              <a class="btn btn--primary svc-cta" href="#cta-title">Discuss this service</a>
+            </div>
+          </details></li>
         </ul>
       </div>
     </section>
