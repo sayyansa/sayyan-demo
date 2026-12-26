@@ -956,7 +956,14 @@ p { margin: 0; }
   padding: 0.75rem 0.6rem; border-radius: 999px; font-size: 0.92rem;
   position: relative; z-index: 2; touch-action: manipulation;
 }
-</style></head>
+</style><style>
+/* Mobile comfort check fixes 2026-12-27 */
+.svc-list{align-items:start}
+.svc-item{height:auto}
+.hero-id{min-width:0}
+.hero-eyebrow{overflow-wrap:anywhere;line-height:1.35}
+</style>
+</head>
 <body>
 <div style="background:#d72c2e;color:#fff;text-align:center;padding:10px 14px;font:700 14px/1.4 system-ui,sans-serif">DEMO - ye abhi live nahi hai. Naya mobile look hai.</div>
 <header class="site-header"><div class="container" style="display:flex;justify-content:space-between;align-items:center;padding-block:1rem">
