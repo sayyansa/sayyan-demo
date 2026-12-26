@@ -944,7 +944,8 @@ p { margin: 0; }
 <textarea id="ready-msg" rows="7" style="width:100%;padding:0.9rem;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:1rem;line-height:1.55"></textarea>
 <div style="display:grid;gap:0.7rem;margin-top:0.9rem">
 <a id="ready-send" class="btn btn--primary" href="mailto:info@sayyan.in">Send this message</a>
-<a class="btn btn--ghost" href="https://www.instagram.com/sayyan.in/" target="_blank" rel="noopener">Message on Instagram</a>
+<button id="ready-copy" class="btn btn--ghost" type="button">Copy message for Instagram</button>
+<a class="btn btn--ghost" href="https://www.instagram.com/sayyan.in/" target="_blank" rel="noopener">Open Instagram</a>
 </div></div></section>
 <script>
 (function(){
@@ -958,6 +959,11 @@ p { margin: 0; }
   var send = document.getElementById("ready-send");
   function upd(){ send.href = "mailto:info@sayyan.in?subject=" + encodeURIComponent(svc ? (svc + " enquiry") : "Project enquiry") + "&body=" + encodeURIComponent(box.value); }
   box.addEventListener("input", upd); upd();
+  document.getElementById("ready-copy").addEventListener("click", function(){
+    var b=this; function done(){ b.textContent="Copied - now paste in Instagram"; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(box.value).then(done,done); }
+    else { box.select(); try{document.execCommand("copy");}catch(e){} done(); }
+  });
 })();
 </script>
 </body></html>
