@@ -932,7 +932,27 @@ p { margin: 0; }
   main .section:first-child{padding-block:2.4rem 1.2rem}
 }
 </style>
-<style>/* Header solid proper 2026-12-27 */ .site-header{background:var(--paper,#f7f3ee)!important}</style></head>
+<style>/* Header solid proper 2026-12-27 */ .site-header{background:var(--paper,#f7f3ee)!important}</style><style>
+/* Final render-check fixes 2026-12-27 */
+.footer-mini{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.7rem 1rem}
+.footer-mini .brand-word{font-size:1rem}
+.footer-mini-links{display:flex;gap:1rem;flex-wrap:wrap}
+.footer-mini-links a{color:#d8d8de;text-decoration:none;font-weight:600;font-size:0.92rem;padding-block:0.35rem}
+.footer-more{margin-top:0.7rem;border-top:1px solid rgba(255,255,255,0.14);padding-top:0.7rem}
+.footer-more summary{cursor:pointer;color:#fff;font-weight:700;font-size:0.92rem;padding-block:0.35rem;list-style:none}
+.footer-more summary::-webkit-details-marker{display:none}
+.footer-more summary::after{content:" +";color:var(--red,#d72c2e)}
+.footer-more[open] summary::after{content:" \2212"}
+.footer-more .footer-about{margin-top:0.6rem}
+.has-sub>a::after{display:none!important}
+@media (max-width:61.99em){
+  .site-header{z-index:200!important}
+  .primary-nav{top:var(--header-h)!important;z-index:150}
+  .nav-toggle{position:relative;z-index:210}
+  .nav-open .nav-toggle .bars{background:transparent!important}
+}
+</style>
+</head>
 <body>
 <div style="background:#d72c2e;color:#fff;text-align:center;padding:10px 14px;font:700 14px/1.4 system-ui,sans-serif">DEMO - ye abhi live nahi hai. Naya mobile look hai.</div>
 <header class="site-header" id="top">
